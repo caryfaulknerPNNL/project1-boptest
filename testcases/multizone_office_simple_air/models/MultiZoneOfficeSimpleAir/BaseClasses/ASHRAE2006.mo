@@ -181,7 +181,8 @@ model ASHRAE2006
     annotation (Placement(transformation(extent={{-10,-180},{10,-160}})));
   Buildings.Controls.OBC.CDL.Continuous.Hysteresis proFanOn(uLow=0.01, uHigh=0.05)
     annotation (Placement(transformation(extent={{-10,-270},{10,-250}})));
-  Buildings.Controls.OBC.CDL.Continuous.Gain gai(k=1.2/m_flow_nominal)
+  Buildings.Controls.OBC.CDL.Continuous.MultiplyByParameter gai(k=1.2/
+        m_flow_nominal)
     annotation (Placement(transformation(extent={{318,-330},{298,-310}})));
   Modelica.Blocks.Routing.Multiplex5 TSetHeaNum
     annotation (Placement(transformation(extent={{320,-370},{300,-350}})));
