@@ -1,6 +1,7 @@
 within singlezone_commercial_air.BaseClasses;
 model Control_Staged "Control model for staged RTU"
-  parameter Modelica.SIunits.MassFlowRate m_flow_nominal = 1.51 "Nominal flow through supply fan";
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1.51
+    "Nominal flow through supply fan";
   parameter Real stage_ratio_airflow = 0.66 "No load or cooling speed 1 airflow ratio";
   /* control & auxiliaries */
 
@@ -196,6 +197,17 @@ model Control_Staged "Control model for staged RTU"
     annotation (Placement(transformation(extent={{-134,80},{-114,100}})));
   Modelica.Blocks.Math.RealToBoolean realToBoolean
     annotation (Placement(transformation(extent={{140,-100},{160,-80}})));
+  inner Modelica.Blocks.Noise.GlobalSeed globalSeed(useAutomaticSeed=true)
+    annotation (Placement(transformation(extent={{-142,-102},{-122,-82}})));
+  Modelica.Blocks.Noise.UniformNoise uniformNoise(
+    samplePeriod=7200,
+    y_min=-3.33,
+    y_max=3.33)
+    annotation (Placement(transformation(extent={{-90,-120},{-70,-100}})));
+  Modelica.Blocks.Math.Add add
+    annotation (Placement(transformation(extent={{-60,-144},{-40,-122}})));
+  Modelica.Blocks.Sources.BooleanConstant booleanConstant(k=false)
+    annotation (Placement(transformation(extent={{122,-152},{142,-132}})));
 equation
   connect(TSetHea.y[1], from_degC1.u) annotation (Line(points={{-179,-180},{-174.8,
           -180}},                             color={0,0,127}));
@@ -253,7 +265,7 @@ equation
   connect(greaterThreshold.y, fanSpeCoo2.u2) annotation (Line(points={{1,0},{2,
           0},{2,54},{-16,54},{-16,70},{-12,70}},     color={255,0,255}));
   connect(TSup, SATExt.u[1]) annotation (Line(points={{-220,20},{-188,20},{-188,
-          -60},{-56,-60},{-56,-31.3333},{-52,-31.3333}},
+          -60},{-56,-60},{-56,-30.6667},{-52,-30.6667}},
                                      color={0,0,127}));
   connect(minOADamUnocc.y, yOAOccSwi.u3) annotation (Line(points={{-139,60},{-110,
           60},{-110,82},{-102,82}},      color={0,0,127}));
@@ -283,17 +295,15 @@ equation
   connect(TSup, conCoo.u_m) annotation (Line(points={{-220,20},{-188,20},{-188,-60},
           {-10,-60},{-10,-42}}, color={0,0,127}));
   connect(rea2Int1.y, sumSta.u[1]) annotation (Line(points={{159,-20},{170,-20},
-          {170,42.1},{174,42.1}}, color={255,127,0}));
-  connect(rea2Int2.y, sumSta.u[2]) annotation (Line(points={{159,10},{166,10},{166,
-          37.9},{174,37.9}}, color={255,127,0}));
-  connect(conEco.yOADam, oveOADam.u)
-    annotation (Line(points={{-19,110},{98,110}}, color={0,0,127}));
+          {170,38.95},{174,38.95}},
+                                  color={255,127,0}));
+  connect(rea2Int2.y, sumSta.u[2]) annotation (Line(points={{159,10},{166,10},{
+          166,41.05},{174,41.05}},
+                             color={255,127,0}));
   connect(oveOADam.y, yDamOut) annotation (Line(points={{121,110},{192,110},{192,
           -40},{210,-40}}, color={0,0,127}));
   connect(heaStaFan.y, oveFan.u)
     annotation (Line(points={{51,80},{98,80}}, color={0,0,127}));
-  connect(oveFan.y, yFan)
-    annotation (Line(points={{121,80},{210,80}}, color={0,0,127}));
   connect(heaRea.y, oveHea.u)
     annotation (Line(points={{91,-90},{98,-90}}, color={0,0,127}));
   connect(cooSta1Int.y, oveDXSta1.u)
@@ -304,8 +314,6 @@ equation
     annotation (Line(points={{91,10},{98,10}}, color={0,0,127}));
   connect(oveDXSta2.y, rea2Int2.u)
     annotation (Line(points={{121,10},{136,10}}, color={0,0,127}));
-  connect(cooHeaMod.TSetCoo, oveTSetCoo.y) annotation (Line(points={{-90.2,-30},
-          {-104,-30},{-104,-150},{-119,-150}}, color={0,0,127}));
   connect(oveTSetCoo.u, from_degC.y)
     annotation (Line(points={{-142,-150},{-165.6,-150}}, color={0,0,127}));
   connect(cooHeaMod.TSetHea, oveTSetHea.y) annotation (Line(points={{-90.2,-36},
@@ -319,7 +327,7 @@ equation
   connect(SATCH.y, oveTSetSupCooHig.u)
     annotation (Line(points={{-119,-10},{-112,-10}}, color={0,0,127}));
   connect(oveTSetSupCooHig.y, SATExt.u[3]) annotation (Line(points={{-89,-10},{
-          -56,-10},{-56,-28.6667},{-52,-28.6667}},
+          -56,-10},{-56,-29.3333},{-52,-29.3333}},
                                                color={0,0,127}));
   connect(minOADamOcc.y, oveOADamMinOcc.u)
     annotation (Line(points={{-139,90},{-136,90}}, color={0,0,127}));
@@ -327,8 +335,18 @@ equation
           90},{-108,98},{-102,98}}, color={0,0,127}));
   connect(oveHea.y, realToBoolean.u)
     annotation (Line(points={{121,-90},{138,-90}}, color={0,0,127}));
-  connect(realToBoolean.y, yHea) annotation (Line(points={{161,-90},{180,-90},{180,
-          0},{210,0}}, color={255,0,255}));
+  connect(uniformNoise.y, add.u1) annotation (Line(points={{-69,-110},{-64,-110},
+          {-64,-94},{-96,-94},{-96,-126.4},{-62,-126.4}}, color={0,0,127}));
+  connect(oveTSetCoo.y, add.u2) annotation (Line(points={{-119,-150},{-70,-150},
+          {-70,-139.6},{-62,-139.6}}, color={0,0,127}));
+  connect(yOAOccSwi.y, oveOADam.u) annotation (Line(points={{-79,90},{-60,90},{
+          -60,126},{90,126},{90,110},{98,110}}, color={0,0,127}));
+  connect(oveFan.y, yFan)
+    annotation (Line(points={{121,80},{210,80}}, color={0,0,127}));
+  connect(booleanConstant.y, yHea) annotation (Line(points={{143,-142},{178,
+          -142},{178,0},{210,0}}, color={255,0,255}));
+  connect(oveTSetCoo.y, cooHeaMod.TSetCoo) annotation (Line(points={{-119,-150},
+          {-100,-150},{-100,-30},{-90.2,-30}}, color={0,0,127}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-200},
             {200,200}}),       graphics={Rectangle(
           extent={{-200,200},{200,-200}},

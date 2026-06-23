@@ -1,6 +1,7 @@
 within singlezone_commercial_air.BaseClasses;
 model CoolHeatMode "Determines low or high heating or cooling mode"
-  parameter Modelica.SIunits.MassFlowRate m_flow_nominal = 1.51 "Nominal flow through supply fan";
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1.51
+    "Nominal flow through supply fan";
   parameter Real stage_ratio_airflow = 0.66 "No load or cooling speed 1 airflow ratio";
   /* control & auxiliaries */
 
@@ -18,8 +19,8 @@ model CoolHeatMode "Determines low or high heating or cooling mode"
     annotation (Placement(transformation(extent={{34,34},{46,46}})));
   Modelica.Blocks.Math.Add conCooLow(k2=-1)
     annotation (Placement(transformation(extent={{-70,20},{-50,40}})));
-  Buildings.Controls.OBC.CDL.Continuous.Hysteresis cooHysLow(uLow=0.0, uHigh=
-        0.25)
+  Buildings.Controls.OBC.CDL.Continuous.Hysteresis cooHysLow(uLow=-0.28, uHigh=
+        0.28)
              "Hysteresis to switch on low cooling"
     annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   Modelica.Blocks.Interfaces.RealInput TSetCoo
@@ -30,12 +31,13 @@ model CoolHeatMode "Determines low or high heating or cooling mode"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}})));
   Modelica.Blocks.Math.Add conCooHig(k2=-1)
     annotation (Placement(transformation(extent={{-70,-10},{-50,10}})));
-  Buildings.Controls.OBC.CDL.Continuous.Hysteresis cooHysHig(uLow=0.25, uHigh=
-        0.25 + 0.5)    "Hysteresis to switch on high cooling"
+  Buildings.Controls.OBC.CDL.Continuous.Hysteresis cooHysHig(uLow=0.28, uHigh=
+        0.28 + 0.28)   "Hysteresis to switch on high cooling"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
   Modelica.Blocks.Math.Add conHea(k2=-1)
     annotation (Placement(transformation(extent={{-70,-50},{-50,-30}})));
-  Buildings.Controls.OBC.CDL.Continuous.Hysteresis heaSta(uLow=-0.5, uHigh=0.5)
+  Buildings.Controls.OBC.CDL.Continuous.Hysteresis heaSta(uLow=-0.56, uHigh=
+        0.56)
     "Hysteresis to switch on heating stage 1"
     annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput heaEna "Heating status"
@@ -54,7 +56,7 @@ equation
   connect(sumSta.y, cooDem)
     annotation (Line(points={{46.9,40},{110,40}}, color={255,127,0}));
   connect(cooHigOn.y, sumSta.u[1]) annotation (Line(points={{21,0},{30,0},{30,
-          42.8},{34,42.8}}, color={255,127,0}));
+          38.6},{34,38.6}}, color={255,127,0}));
   connect(cooLowOn.y, sumSta.u[2]) annotation (Line(points={{21,30},{28,30},{28,
           40},{34,40}},     color={255,127,0}));
   connect(conCooLow.y, cooHysLow.u)
@@ -87,8 +89,8 @@ equation
     annotation (Line(points={{91,0},{110,0}}, color={255,0,255}));
   connect(sumSta.y, integerToReal.u) annotation (Line(points={{46.9,40},{60,40},
           {60,20},{34,20},{34,0},{38,0}}, color={255,127,0}));
-  connect(one.y, sumSta.u[3]) annotation (Line(points={{21,70},{30,70},{30,37.2},
-          {34,37.2}}, color={255,127,0}));
+  connect(one.y, sumSta.u[3]) annotation (Line(points={{21,70},{30,70},{30,41.4},
+          {34,41.4}}, color={255,127,0}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,
             -100},{100,100}}), graphics={Rectangle(
           extent={{-100,100},{100,-100}},

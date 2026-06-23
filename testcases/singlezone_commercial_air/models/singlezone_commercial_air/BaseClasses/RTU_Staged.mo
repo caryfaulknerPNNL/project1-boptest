@@ -9,12 +9,17 @@ model RTU_Staged "Staged RTU model"
   //parameter Modelica.SIunits.MassFlowRate m_flow_nominal=0.7*mRoo_flow_nominal "Nominal mass flow rate";
 
   //Heating: 4kW (20oX) , Cooling:8kW(22oC), 300cfm/ton~0.1m3/s/ton--> 0.28 kg/s (cf 0.068)
-  parameter Modelica.SIunits.MassFlowRate m_flow_nominal=1.51 "Nominal mass flow rate";
-  parameter Modelica.SIunits.PressureDifference dp_nominal=622.5 "Nominal pressure drop of system";
-  parameter Modelica.SIunits.HeatFlowRate Qc_nominal=18*1E3 "nominal cooling total cap [W]";
-  parameter Modelica.SIunits.HeatFlowRate Qh_nominal=50*1E3 "nominal heating cap [W]";
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1.51
+    "Nominal mass flow rate";
+  parameter Modelica.Units.SI.PressureDifference dp_nominal=622.5
+    "Nominal pressure drop of system";
+  parameter Modelica.Units.SI.HeatFlowRate Qc_nominal=18*1E3
+    "nominal cooling total cap [W]";
+  parameter Modelica.Units.SI.HeatFlowRate Qh_nominal=50*1E3
+    "nominal heating cap [W]";
 
-  parameter Modelica.SIunits.PressureDifference dpBuiStaSet = 12 "Building static pressure set point";
+  parameter Modelica.Units.SI.PressureDifference dpBuiStaSet=12
+    "Building static pressure set point";
   parameter Boolean allowFlowReversal=true
     "= false to simplify equations, assuming, but not enforcing, no flow reversal";
 
@@ -195,7 +200,7 @@ model RTU_Staged "Staged RTU model"
   Modelica.Blocks.Logical.GreaterThreshold cheSupFlo(threshold=m_flow_nominal/
         1.2*0.2) "Check for supply flow minimum before allow DX to turn on"
     annotation (Placement(transformation(extent={{108,24},{96,36}})));
-  Buildings.Controls.OBC.CDL.Logical.IntegerSwitch intSwi annotation (Placement(
+  Buildings.Controls.OBC.CDL.Integers.Switch intSwi annotation (Placement(
         transformation(
         extent={{6,-6},{-6,6}},
         rotation=90,
@@ -260,11 +265,11 @@ model RTU_Staged "Staged RTU model"
 equation
   connect(senFloOut.port_b, eco.port_Exh)
     annotation (Line(points={{-80,0},{-70,0}},     color={0,127,255}));
-  connect(souInf.ports[1], eco.port_Out) annotation (Line(points={{-78,40},{-76,
+  connect(souInf.ports[1], eco.port_Out) annotation (Line(points={{-81,40},{-76,
           40},{-76,20},{-70,20},{-70,12}},
                                      color={0,127,255}));
   connect(souInf.ports[2], senFloOut.port_a)
-    annotation (Line(points={{-82,40},{-82,20},{-100,20},{-100,0}},
+    annotation (Line(points={{-79,40},{-79,20},{-100,20},{-100,0}},
                                                    color={0,127,255}));
   connect(senTemMix.port_b, fanSup.port_a)
     annotation (Line(points={{-20,0},{-10,0}}, color={0,127,255}));
