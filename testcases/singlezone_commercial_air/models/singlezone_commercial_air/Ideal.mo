@@ -15,9 +15,11 @@ model Ideal "Ideal HVAC and controllers"
     reverseActing=false)
     "Controller for cooling"
     annotation (Placement(transformation(extent={{-76,28},{-68,36}})));
-  Buildings.Controls.OBC.CDL.Continuous.Gain gaiHea(k=1E6) "Gain for heating"
+  Buildings.Controls.OBC.CDL.Continuous.MultiplyByParameter gaiHea(k=1E6)
+    "Gain for heating"
     annotation (Placement(transformation(extent={{-62,50},{-54,58}})));
-  Buildings.Controls.OBC.CDL.Continuous.Gain gaiCoo(k=-1E6) "Gain for cooling"
+  Buildings.Controls.OBC.CDL.Continuous.MultiplyByParameter gaiCoo(k=-1E6)
+    "Gain for cooling"
     annotation (Placement(transformation(extent={{-62,28},{-54,36}})));
   Modelica.Blocks.Math.Sum sumHeaCoo(nin=2)
     "Sum of heating and cooling heat flow rate"
@@ -38,13 +40,11 @@ model Ideal "Ideal HVAC and controllers"
     u(unit="W"),
     y(unit="J")) "Cooling energy in Joules"
     annotation (Placement(transformation(extent={{-24,26},{-16,34}})));
-  Buildings.Controls.OBC.CDL.Continuous.MovingMean
-                                         PHea(delta=3600)
-  "Hourly averaged heating power"
+  Buildings.Controls.OBC.CDL.Continuous.MovingAverage PHea(delta=3600)
+    "Hourly averaged heating power"
     annotation (Placement(transformation(extent={{-24,68},{-16,76}})));
-  Buildings.Controls.OBC.CDL.Continuous.MovingMean
-                                         PCoo(delta=3600)
-  "Hourly averaged cooling power"
+  Buildings.Controls.OBC.CDL.Continuous.MovingAverage PCoo(delta=3600)
+    "Hourly averaged cooling power"
     annotation (Placement(transformation(extent={{-24,12},{-16,20}})));
   Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow preHea
     "Prescribed heat flow for heating and cooling"

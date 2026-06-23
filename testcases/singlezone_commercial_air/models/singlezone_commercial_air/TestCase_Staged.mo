@@ -6,7 +6,7 @@ model TestCase_Staged "Test case model with single staged RTU"
   /* weather */
   Buildings.BoundaryConditions.WeatherData.ReaderTMY3 weaDat(filNam=
         Modelica.Utilities.Files.loadResource(
-        "Resources/USA_NY_New.York-J.F.Kennedy.Intl.AP.744860_TMY3.mos"),
+        "modelica://Buildings/Resources/weatherdata/USA_NY_New.York-J.F.Kennedy.Intl.AP.744860_TMY3.mos"),
       computeWetBulbTemperature=true)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=0,
@@ -122,8 +122,9 @@ Current 180 Day Modelica Simulation:
 EEle: 1.8025E10 J
 EGas: 7.35E10 J  ")}),
     experiment(
-      StopTime=31536000,
-      Interval=900,
+      StartTime=15724800,
+      StopTime=19008000,
+      Interval=60,
       Tolerance=1e-06,
       __Dymola_Algorithm="Cvode"));
 end TestCase_Staged;

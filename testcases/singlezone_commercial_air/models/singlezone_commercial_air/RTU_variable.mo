@@ -11,11 +11,14 @@ model RTU_variable "variable speed RTU"
   //parameter Modelica.SIunits.MassFlowRate m_flow_nominal=0.7*mRoo_flow_nominal "Nominal mass flow rate";
 
   //Heating: 4kW (20oX) , Cooling:8kW(22oC), 300cfm/ton~0.1m3/s/ton--> 0.28 kg/s (cf 0.068)
-  parameter Modelica.SIunits.MassFlowRate m_flow_nominal=1.51 "Nominal mass flow rate";
-  parameter Modelica.SIunits.HeatFlowRate Qc_nominal=18*1E3 "nominal cooling total cap [W]";
-  parameter Modelica.SIunits.HeatFlowRate Qh_nominal=50*1E3 "nominal heating cap [W]";
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1.51
+    "Nominal mass flow rate";
+  parameter Modelica.Units.SI.HeatFlowRate Qc_nominal=18*1E3
+    "nominal cooling total cap [W]";
+  parameter Modelica.Units.SI.HeatFlowRate Qh_nominal=50*1E3
+    "nominal heating cap [W]";
 
-  parameter Modelica.SIunits.PressureDifference dpBuiStaSet(min=0) = 12
+  parameter Modelica.Units.SI.PressureDifference dpBuiStaSet(min=0) = 12
     "Building static pressure";
 
  parameter Boolean allowFlowReversal=true
@@ -201,15 +204,14 @@ model RTU_variable "variable speed RTU"
     extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic,
     timeScale(displayUnit="h") = 3600) "Setpoint cooling oC"
     annotation (Placement(transformation(extent={{-154,-54},{-142,-42}})));
-  Buildings.Controls.Continuous.LimPID
-                                    cooCoiCon(
+  Buildings.Controls.Continuous.LimPID cooCoiCon(
     controllerType=Modelica.Blocks.Types.SimpleController.PI,
     k=0.1,
     Ti=200,
     Td=0,
     yMax=1,
     yMin=0,
-    initType=Modelica.Blocks.Types.InitPID.InitialState,
+    initType=Modelica.Blocks.Types.Init.InitialState,
     reverseActing=false)
     annotation (Placement(transformation(extent={{-112,-54},{-98,-40}})));
   Buildings.Controls.Continuous.LimPID heaCoiCon(
@@ -219,7 +221,7 @@ model RTU_variable "variable speed RTU"
     Td=0,
     yMax=1,
     yMin=0,
-    initType=Modelica.Blocks.Types.InitPID.InitialState,
+    initType=Modelica.Blocks.Types.Init.InitialState,
     reverseActing=true)
     annotation (Placement(transformation(extent={{-112,-82},{-98,-68}})));
 equation

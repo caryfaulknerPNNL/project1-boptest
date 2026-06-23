@@ -105,8 +105,8 @@ model ControllerEconomizerOffset
   Buildings.Controls.OBC.CDL.Continuous.Hysteresis hysTMix(final uLow=-0.5,
       final uHigh=0.5) "Hysteresis with delay for mixed air temperature"
     annotation (Placement(transformation(extent={{-52,-40},{-32,-20}})));
-  Buildings.Controls.OBC.CDL.Continuous.AddParameter addOffSet(p=-offset, k=1)
-    "Make the SAT setpoint offset"
+  Buildings.Obsolete.Controls.OBC.CDL.Continuous.AddParameter addOffSet(p=-
+        offset, k=1) "Make the SAT setpoint offset"
     annotation (Placement(transformation(extent={{-60,70},{-40,90}})));
 equation
   connect(Limiter.limit2, minOADamPos) annotation (Line(points={{58,-8},{-20,-8},

@@ -3,3 +3,6 @@ Ideal
 RTU_variable
 TestCase_Staged
 BaseClasses
+TestCase_Staged_IO
+TestCase_Staged_IO_2
+TestCase_Staged_IO_3

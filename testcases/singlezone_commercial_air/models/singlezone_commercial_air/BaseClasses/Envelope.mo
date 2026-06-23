@@ -2,23 +2,24 @@ within singlezone_commercial_air.BaseClasses;
 model Envelope "Base envelope model"
 
   replaceable package MediumA = Buildings.Media.Air "Medium model";
-  parameter Modelica.SIunits.MassFlowRate m_flow_nominal=1.51 "Nominal supply air flow rate";
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1.51
+    "Nominal supply air flow rate";
   parameter Real lat " latitude of the building";
   parameter Real occ_nominal = 30 "Design number of occupants";
-  parameter Modelica.SIunits.Angle S_=
-    Buildings.Types.Azimuth.S "Azimuth for south walls";
-  parameter Modelica.SIunits.Angle E_=
-    Buildings.Types.Azimuth.E "Azimuth for east walls";
-  parameter Modelica.SIunits.Angle W_=
-    Buildings.Types.Azimuth.W "Azimuth for west walls";
-  parameter Modelica.SIunits.Angle N_=
-    Buildings.Types.Azimuth.N "Azimuth for north walls";
-  parameter Modelica.SIunits.Angle C_=
-    Buildings.Types.Tilt.Ceiling "Tilt for ceiling";
-  parameter Modelica.SIunits.Angle F_=
-    Buildings.Types.Tilt.Floor "Tilt for floor";
-  parameter Modelica.SIunits.Angle Z_=
-    Buildings.Types.Tilt.Wall "Tilt for wall";
+  parameter Modelica.Units.SI.Angle S_=Buildings.Types.Azimuth.S
+    "Azimuth for south walls";
+  parameter Modelica.Units.SI.Angle E_=Buildings.Types.Azimuth.E
+    "Azimuth for east walls";
+  parameter Modelica.Units.SI.Angle W_=Buildings.Types.Azimuth.W
+    "Azimuth for west walls";
+  parameter Modelica.Units.SI.Angle N_=Buildings.Types.Azimuth.N
+    "Azimuth for north walls";
+  parameter Modelica.Units.SI.Angle C_=Buildings.Types.Tilt.Ceiling
+    "Tilt for ceiling";
+  parameter Modelica.Units.SI.Angle F_=Buildings.Types.Tilt.Floor
+    "Tilt for floor";
+  parameter Modelica.Units.SI.Angle Z_=Buildings.Types.Tilt.Wall
+    "Tilt for wall";
   parameter Integer nConExtWin = 1 "Number of constructions with a window";
   parameter Integer nStaRef=5;
   parameter Real hRoo=5.1816 "Height (floor to ceiling)";
@@ -117,14 +118,18 @@ model Envelope "Base envelope model"
     use_C_flow=true,
     nPorts=5,
     nConExt=2,
-    nConPar=0,
+    nConPar=2,
+    datConPar(
+      layers={conFlo,conFur},
+      A={AFlo,696.7728},
+      til={Buildings.Types.Tilt.Floor,Buildings.Types.Tilt.Wall}),
     nSurBou=0,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     AFlo=AFlo,
     datConBou(
       layers={LGstore2_Floor_Ffactor,int_wall,int_wall},
       A={AFlo,AInt,AInt},
-      til={F_, E_, W_}),
+      til={F_,E_,W_}),
     datConExt(
       layers={nonres_roof,nonres_ext_wall},
       A={AFlo,ANor},
@@ -139,10 +144,8 @@ model Envelope "Base envelope model"
       fFra={0.001},
       til={Z_},
       azi={S_}),
-    lat=lat,
-    massDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     C_start=fill(400e-6*Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM
-                      /Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM, MediumA.nC))
+        /Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM, MediumA.nC))
     "Room model for Single Zone Commercial Air (LGSTORE2 of the Strip Mall DOE Prototype Building version ASHRAE 90.1 2019)"
     annotation (Placement(transformation(extent={{24,-30},{54,0}})));
   Modelica.Blocks.Routing.Multiplex3 multiplex3_1
@@ -310,13 +313,28 @@ model Envelope "Base envelope model"
     y(unit="ppm")) "Zone CO2 measurement"
     annotation (Placement(transformation(extent={{40,10},{60,30}})));
 
+  Modelica.Blocks.Sources.Constant const(k=0)
+    annotation (Placement(transformation(extent={{-44,40},{-24,60}})));
+  parameter Buildings.HeatTransfer.Data.Solids.Plywood
+                                             matFur(x=0.15, nStaRef=5)
+    "Material for furniture"
+    annotation (Placement(transformation(extent={{14,54},{34,74}})));
+  parameter Buildings.HeatTransfer.Data.OpaqueConstructions.Generic
+                                                          conFur(final nLay=1,
+      material={matFur},
+    absSol_a=0.7,
+    absSol_b=0.7,
+    roughness_a=Buildings.HeatTransfer.Types.SurfaceRoughness.MediumSmooth)
+                 "Construction for internal mass of furniture"
+    annotation (Placement(transformation(extent={{-22,58},{-2,78}})));
+  parameter Buildings.HeatTransfer.Data.OpaqueConstructions.Generic
+                                                          conFlo(final nLay=1,
+      material={matCon})
+                 "Floor construction (opa_a is carpet)"
+    annotation (Placement(transformation(extent={{10,22},{30,42}})));
 equation
-  connect(multiplex3_1.y, roo.qGai_flow) annotation (Line(
-      points={{16.4,86},{20,86},{20,-9},{22.8,-9}},
-      color={0,0,127},
-      smooth=Smooth.None));
   connect(density.port, roo.ports[1])  annotation (Line(
-      points={{-27,-76},{26,-76},{26,-24.9},{27.75,-24.9}},
+      points={{-27,-76},{26,-76},{26,-23.7},{27.75,-23.7}},
       color={0,127,255},
       smooth=Smooth.None));
   connect(density.d, product.u2) annotation (Line(
@@ -332,7 +350,7 @@ equation
       index=-1,
       extent={{-6,3},{-6,3}}));
   connect(sinInf.ports[1], roo.ports[2])        annotation (Line(
-      points={{16,-60},{24,-60},{24,-23.7},{27.75,-23.7}},
+      points={{16,-60},{24,-60},{24,-23.1},{27.75,-23.1}},
       color={0,127,255},
       smooth=Smooth.None));
 
@@ -352,7 +370,7 @@ equation
   connect(sch2Gai.qrad, multiplex3_1.u1[1]) annotation (Line(points={{-47.4,
           90.4},{-24,90.4},{-24,88.8},{7.2,88.8}}, color={0,0,127}));
   connect(soi.port_b, roo.surf_conBou[1]) annotation (Line(points={{42,-44},{42,
-          -42},{43.5,-42},{43.5,-27.5}}, color={191,0,0}));
+          -42},{43.5,-42},{43.5,-27.25}},color={191,0,0}));
   connect(weaBus, roo.weaBus) annotation (Line(
       points={{-98,96},{26,96},{26,4},{52.425,4},{52.425,-1.575}},
       color={255,204,51},
@@ -361,8 +379,9 @@ equation
       index=-1,
       extent={{-3,6},{-3,6}},
       horizontalAlignment=TextAlignment.Right));
-  connect(roo.ports[4], a) annotation (Line(points={{27.75,-21.3},{18,-21.3},{18,
-          -40},{-94,-40}},  color={0,127,255}));
+  connect(roo.ports[4], a) annotation (Line(points={{27.75,-21.9},{18,-21.9},{
+          18,-40},{-94,-40}},
+                            color={0,127,255}));
   connect(roo.heaPorAir, Sen_Tz.port)
     annotation (Line(points={{38.25,-15},{56,-15}},         color={191,0,0}));
   connect(product.y, sinInf.m_flow_in) annotation (Line(points={{-21.5,-55},{
@@ -378,11 +397,12 @@ equation
   connect(occThr.u, sch.y[2]) annotation (Line(points={{58,-90},{-106,-90},{-106,
           86},{-109.4,86}}, color={0,0,127}));
   connect(Sen_Tz.T, reaTZon.u)
-    annotation (Line(points={{66,-15},{66,0},{72,0}}, color={0,0,127}));
+    annotation (Line(points={{66.5,-15},{66.5,0},{72,0}},
+                                                      color={0,0,127}));
   connect(reaTZon.y, Tz)
     annotation (Line(points={{95,0},{110,0}}, color={0,0,127}));
-  connect(b, roo.ports[5]) annotation (Line(points={{-95,60},{16,60},{16,-20.1},
-          {27.75,-20.1}}, color={0,127,255}));
+  connect(b, roo.ports[5]) annotation (Line(points={{-95,60},{16,60},{16,-21.3},
+          {27.75,-21.3}}, color={0,127,255}));
   connect(conMasVolFra.m, zonCO2.y)
     annotation (Line(points={{-51,20},{-59,20}}, color={0,0,127}));
   connect(conMasVolFra.V, gaiPPM.u)
@@ -397,6 +417,8 @@ equation
     annotation (Line(points={{1,20},{38,20}}, color={0,0,127}));
   connect(reaCO2.y, CO2)
     annotation (Line(points={{61,20},{110,20}}, color={0,0,127}));
+  connect(multiplex3_1.y, roo.qGai_flow) annotation (Line(points={{16.4,86},{22,
+          86},{22,6},{14,6},{14,-9},{22.8,-9}}, color={0,0,127}));
   annotation (
 experiment(Tolerance=1e-06, StopTime=3.1536e+07),
 __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/ThermalZones/Detailed/Validation/BESTEST/Cases6xx/Case600FF.mos"
@@ -412,7 +434,7 @@ __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/ThermalZon
 <li>
 January 07, 2022, by Donghun Kim and David Blum:<br/>
 Changed calculation of time averaged values to use
-<a href=\"modelica://Buildings.Controls.OBC.CDL.Continuous.MovingMean\">
+<a href=\"modelica://Buildings.Controls.OBC.CDL.Continuous.MovingAverage\">
 Buildings.Controls.OBC.CDL.Continuous.MovingMean</a>
 because this does not trigger a time event every hour.<br/>
 This is for
