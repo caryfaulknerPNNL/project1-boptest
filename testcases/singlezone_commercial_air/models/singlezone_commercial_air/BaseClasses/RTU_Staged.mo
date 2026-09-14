@@ -144,10 +144,10 @@ model RTU_Staged "Staged RTU model"
         spe=1200,
         nomVal=
           Buildings.Fluid.HeatExchangers.DXCoils.AirCooled.Data.Generic.BaseClasses.NominalValues(
-          Q_flow_nominal=-18136.13,
+          Q_flow_nominal=-Qc_nominal/2,
           COP_nominal=3.7988306741603,
           SHR_nominal=0.68808,
-          m_flow_nominal=1.02147333333333*1.2,
+          m_flow_nominal=0.67*m_flow_nominal,
           TEvaIn_nominal=273.15 + 25),
         perCur=
           Buildings.Fluid.HeatExchangers.DXCoils.AirCooled.Data.Generic.BaseClasses.PerformanceCurve(
@@ -166,10 +166,10 @@ model RTU_Staged "Staged RTU model"
         spe=2400,
         nomVal=
           Buildings.Fluid.HeatExchangers.DXCoils.AirCooled.Data.Generic.BaseClasses.NominalValues(
-          Q_flow_nominal=-36272.26,
+          Q_flow_nominal=-Qc_nominal,
           COP_nominal=3.7988306741603,
           SHR_nominal=0.68808,
-          m_flow_nominal=1.53221*1.2,
+          m_flow_nominal=m_flow_nominal,
           TEvaIn_nominal=273.15 + 25),
         perCur=
           Buildings.Fluid.HeatExchangers.DXCoils.AirCooled.Data.Generic.BaseClasses.PerformanceCurve(
